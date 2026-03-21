@@ -1,0 +1,90 @@
+<!--pages/feedback/feedback.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="section-title">问题反馈</view>
+    <view class="section-desc">遇到问题或有好的建议？告诉我们！</view>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <view class="form-label">咨询的案情（可选）</view>
+      <textarea
+        class="form-textarea"
+        placeholder="您可以提供刚才查询的案情，方便我们更好地了解问题"
+        value="{{userCase}}"
+        bindinput="onCaseChange"
+        maxlength="500"
+        auto-height
+      ></textarea>
+      <view class="char-count">{{userCase.length}}/500</view>
+    </view>
+
+    <view class="form-item required">
+      <view class="form-label">问题描述或建议 *</view>
+      <textarea
+        class="form-textarea"
+        placeholder="请详细描述您遇到的问题或您的建议"
+        value="{{question}}"
+        bindinput="onQuestionChange"
+        maxlength="500"
+        auto-height
+      ></textarea>
+      <view class="char-count">{{question.length}}/500</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">联系方式（可选）</view>
+      <input
+        class="form-input"
+        placeholder="手机号或邮箱，方便我们联系您"
+        value="{{contact}}"
+        bindinput="onContactChange"
+      />
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="handleSubmit" disabled="{{loading}}">
+    {{loading ? '提交中...' : '提交反馈'}}
+  </button>
+
+  <view class="success" wx:if="{{submitted}}">
+    <image class="success-icon" src="/images/success.png" mode="aspectFit"></image>
+    <view class="success-title">提交成功！</view>
+    <view class="success-desc">感谢您的反馈，我们会尽快处理</view>
+  </view>
+
+  <view class="faq">
+    <view class="faq-title">常见问题</view>
+    <view class="faq-list">
+      <view class="faq-item" bindtap="toggleFaq" data-index="0">
+        <view class="faq-question">
+          <text>为什么查询不到相关的法律条文？</text>
+          <text class="faq-arrow">{{faqExpanded[0] ? '▼' : '▶'}}</text>
+        </view>
+        <view class="faq-answer" wx:if="{{faqExpanded[0]}}">
+          <text>1. 请尝试使用更准确的法律术语描述案情\n2. 数据库可能未包含您查询的法律领域\n3. 您可以通过反馈功能告诉我们需要补充的法律</text>
+        </view>
+      </view>
+
+      <view class="faq-item" bindtap="toggleFaq" data-index="1">
+        <view class="faq-question">
+          <text>查询结果准确吗？</text>
+          <text class="faq-arrow">{{faqExpanded[1] ? '▼' : '▶'}}</text>
+        </view>
+        <view class="faq-answer" wx:if="{{faqExpanded[1]}}">
+          <text>我们的系统基于法律条文数据库，但仅供参考。具体法律问题请咨询专业律师。</text>
+        </view>
+      </view>
+
+      <view class="faq-item" bindtap="toggleFaq" data-index="2">
+        <view class="faq-question">
+          <text>如何添加新的法律条文？</text>
+          <text class="faq-arrow">{{faqExpanded[2] ? '▼' : '▶'}}</text>
+        </view>
+        <view class="faq-answer" wx:if="{{faqExpanded[2]}}">
+          <text>您可以通过反馈功能告诉我们需要添加的法律，我们会持续更新数据库。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

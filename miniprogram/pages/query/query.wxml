@@ -1,0 +1,40 @@
+<!--pages/query/query.wxml-->
+<view class="container">
+  <view class="search-box">
+    <textarea
+      class="search-input"
+      placeholder="请输入案情描述，例如：张三故意伤害李四，将其打成轻伤"
+      value="{{caseDescription}}"
+      bindinput="onInputChange"
+      maxlength="500"
+      auto-height
+    ></textarea>
+    <view class="char-count">{{caseDescription.length}}/500</view>
+  </view>
+
+  <button class="search-btn" bindtap="handleSearch" disabled="{{loading}}">
+    {{loading ? '查询中...' : '开始查询'}}
+  </button>
+
+  <view class="result" wx:if="{{result}}">
+    <view class="result-header">
+      <text class="result-title">查询结果</text>
+    </view>
+    <view class="result-content">
+      <text>{{result}}</text>
+    </view>
+  </view>
+
+  <view class="error" wx:if="{{error}}">
+    <text class="error-text">{{error}}</text>
+  </view>
+
+  <view class="quick-queries">
+    <view class="quick-title">快速查询</view>
+    <view class="quick-list">
+      <view class="quick-item" wx:for="{{quickQueries}}" wx:key="index" bindtap="useQuickQuery">
+        <text class="quick-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>
