@@ -6,6 +6,9 @@ set -e
 WORK_DIR="${COZE_WORKSPACE_PATH:-.}"
 PORT=8000
 
+# 设置项目类型为 agent
+export COZE_PROJECT_TYPE="agent"
+
 usage() {
   echo "用法: $0 -p <端口>"
 }

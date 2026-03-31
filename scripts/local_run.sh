@@ -53,6 +53,8 @@ if [ -z "$mode" ]; then
   exit -1
 fi
 
+# 设置项目类型为 agent
+export COZE_PROJECT_TYPE="agent"
 
 # Load environment variables
 if [ -f "${SCRIPT_DIR}/load_env.sh" ]; then

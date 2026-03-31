@@ -54,15 +54,23 @@ class GraphService:
         self._graph_lock = threading.Lock()
 
     def _get_graph(self, ctx=Context):
+        # 如果是 Agent 项目，直接返回 Agent 实例
         if graph_helper.is_agent_proj():
             return graph_helper.get_agent_instance("agents.agent", ctx)
 
+        # 如果是 Workflow/Graph 项目，加载 Graph
         if self._graph is not None:
             return self._graph
         with self._graph_lock:
             if self._graph is not None:
                 return self._graph
-            self._graph = graph_helper.get_graph_instance("graphs.graph")
+            # 只有在非 Agent 项目时才尝试加载 Graph
+            try:
+                self._graph = graph_helper.get_graph_instance("graphs.graph")
+            except Exception as e:
+                logger.warning(f"Failed to load graph module: {e}")
+                # 如果 Graph 不存在，返回 None 或抛出更明确的错误
+                raise ImportError("Graph module not found. This is an Agent project, not a Graph project.")
             return self._graph
 
     @staticmethod

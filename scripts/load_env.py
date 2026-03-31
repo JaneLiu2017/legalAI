@@ -33,3 +33,7 @@ try:
 except Exception as e:
     print(f"# Error loading environment variables: {e}", file=sys.stderr)
     sys.exit(1)
+
+# 确保设置项目类型（本地运行时可能没有这个变量）
+if "COZE_PROJECT_TYPE" not in os.environ or not os.environ.get("COZE_PROJECT_TYPE"):
+    print("export COZE_PROJECT_TYPE='agent'")
